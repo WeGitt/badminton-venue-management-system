@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本地文件加载测试 - 羽毛球场馆管理系统</title>
+    <!-- 使用本地文件确保稳定加载 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/all.min.css" rel="stylesheet">
+    <style>
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+        }
+        .test-result {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .success { background-color: #d1e7dd; color: #0f5132; }
+        .error { background-color: #f8d7da; color: #842029; }
+        .warning { background-color: #fff3cd; color: #664d03; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">
+            <i class="fas fa-download text-primary"></i>
+            本地文件加载测试
+        </h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="test-section">
+                    <h4><i class="fas fa-css3-alt text-primary"></i> CSS文件测试</h4>
+                    <p>测试本地CSS文件是否正常加载：</p>
+                    <ul>
+                        <li><code>bootstrap.min.css</code> - Bootstrap样式</li>
+                        <li><code>all.min.css</code> - Font Awesome图标</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="testCSSFiles()">测试CSS文件</button>
+                    <div id="cssTestResult" class="test-result"></div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="test-section">
+                    <h4><i class="fas fa-code text-success"></i> JavaScript文件测试</h4>
+                    <p>测试本地JavaScript文件是否正常加载：</p>
+                    <ul>
+                        <li><code>bootstrap.bundle.min.js</code> - Bootstrap功能</li>
+                        <li><code>chart.umd.js</code> - Chart.js图表</li>
+                    </ul>
+                    <button class="btn btn-success" onclick="testJSFiles()">测试JS文件</button>
+                    <div id="jsTestResult" class="test-result"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="test-section">
+                    <h4><i class="fas fa-palette text-warning"></i> Bootstrap功能测试</h4>
+                    <p>测试Bootstrap组件是否正常工作：</p>
+                    <div class="mb-3">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#testModal">
+                            打开模态框
+                        </button>
+                        <button class="btn btn-warning" onclick="testBootstrapJS()">测试JS功能</button>
+                    </div>
+                    <div id="bootstrapTestResult" class="test-result"></div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="test-section">
+                    <h4><i class="fas fa-chart-bar text-info"></i> Chart.js测试</h4>
+                    <p>测试Chart.js图表功能：</p>
+                    <canvas id="testChart" width="400" height="200"></canvas>
+                    <div class="mt-2">
+                        <button class="btn btn-info" onclick="testChartJS()">测试图表</button>
+                    </div>
+                    <div id="chartTestResult" class="test-result"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="alert alert-success">
+                    <h5><i class="fas fa-check-circle"></i> 本地文件优势</h5>
+                    <ul class="mb-0">
+                        <li><strong>稳定性</strong>：不依赖外部CDN，避免网络问题</li>
+                        <li><strong>速度</strong>：本地文件加载更快</li>
+                        <li><strong>离线可用</strong>：即使没有网络也能正常使用</li>
+                        <li><strong>版本控制</strong>：确保使用固定版本，避免CDN更新导致的问题</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <h3>访问完整系统</h3>
+                <div class="btn-group">
+                    <a href="admin/index.html" class="btn btn-primary me-2" target="_blank">
+                        <i class="fas fa-cog"></i> 管理后台
+                    </a>
+                    <a href="merchant/index.html" class="btn btn-success me-2" target="_blank">
+                        <i class="fas fa-store"></i> 商家后台
+                    </a>
+                    <a href="user/index.html" class="btn btn-info" target="_blank">
+                        <i class="fas fa-mobile-alt"></i> 用户小程序
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 测试模态框 -->
+    <div class="modal fade" id="testModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">测试模态框</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>这是一个测试模态框，用于验证Bootstrap JavaScript功能是否正常。</p>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        如果您能看到这个模态框，说明Bootstrap JavaScript正常工作！
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用本地文件确保稳定加载 -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/chart.umd.js"></script>
+    
+    <script>
+        // 测试CSS文件
+        function testCSSFiles() {
+            const result = document.getElementById('cssTestResult');
+            try {
+                // 检查Bootstrap样式是否加载
+                const testElement = document.createElement('div');
+                testElement.className = 'btn btn-primary';
+                document.body.appendChild(testElement);
+                
+                const computedStyle = window.getComputedStyle(testElement);
+                const backgroundColor = computedStyle.getPropertyValue('background-color');
+                
+                document.body.removeChild(testElement);
+                
+                if (backgroundColor && backgroundColor !== 'rgba(0, 0, 0, 0)') {
+                    result.innerHTML = '<div class="success">✅ CSS文件加载正常，Bootstrap样式生效</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ CSS文件加载失败，Bootstrap样式未生效</div>';
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="error">❌ CSS测试错误: ${e.message}</div>`;
+            }
+        }
+        
+        // 测试JavaScript文件
+        function testJSFiles() {
+            const result = document.getElementById('jsTestResult');
+            try {
+                const tests = [
+                    { name: 'Bootstrap', test: () => typeof bootstrap !== 'undefined' },
+                    { name: 'Chart.js', test: () => typeof Chart !== 'undefined' }
+                ];
+                
+                let allPassed = true;
+                let results = [];
+                
+                tests.forEach(test => {
+                    if (test.test()) {
+                        results.push(`✅ ${test.name}`);
+                    } else {
+                        results.push(`❌ ${test.name}`);
+                        allPassed = false;
+                    }
+                });
+                
+                result.innerHTML = `<div class="${allPassed ? 'success' : 'error'}">${results.join('<br>')}</div>`;
+            } catch (e) {
+                result.innerHTML = `<div class="error">❌ JS测试错误: ${e.message}</div>`;
+            }
+        }
+        
+        // 测试Bootstrap JavaScript功能
+        function testBootstrapJS() {
+            const result = document.getElementById('bootstrapTestResult');
+            try {
+                if (typeof bootstrap !== 'undefined') {
+                    // 测试Bootstrap工具提示
+                    const tooltip = new bootstrap.Tooltip(document.createElement('div'));
+                    result.innerHTML = '<div class="success">✅ Bootstrap JavaScript功能正常</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Bootstrap JavaScript未加载</div>';
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="error">❌ Bootstrap测试错误: ${e.message}</div>`;
+            }
+        }
+        
+        // 测试Chart.js功能
+        function testChartJS() {
+            const result = document.getElementById('chartTestResult');
+            try {
+                if (typeof Chart !== 'undefined') {
+                    const ctx = document.getElementById('testChart').getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['测试1', '测试2', '测试3'],
+                            datasets: [{
+                                label: '测试数据',
+                                data: [12, 19, 3],
+                                backgroundColor: ['#007bff', '#28a745', '#ffc107']
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
+                    });
+                    result.innerHTML = '<div class="success">✅ Chart.js功能正常，图表已生成</div>';
+                } else {
+                    result.innerHTML = '<div class="error">❌ Chart.js未加载</div>';
+                }
+            } catch (e) {
+                result.innerHTML = `<div class="error">❌ Chart.js测试错误: ${e.message}</div>`;
+            }
+        }
+        
+        // 页面加载完成后的自动测试
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('本地文件加载测试页面初始化完成');
+            
+            // 自动运行基础测试
+            setTimeout(() => {
+                testCSSFiles();
+                testJSFiles();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

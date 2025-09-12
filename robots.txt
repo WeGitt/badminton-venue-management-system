@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Chrome DevTools
+Allow: /.well-known/appspecific/
+
+# Sitemap
+Sitemap: http://localhost:8080/sitemap.xml
+
+# Disallow admin areas (optional)
+# Disallow: /admin/
+# Disallow: /merchant/

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽毛球场馆管理系统</title>
+    <!-- 使用本地文件确保稳定加载 -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/all.min.css" rel="stylesheet">
+    <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-table-tennis me-2"></i>
+                羽毛球场馆管理系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin/index.html">
+                            <i class="fas fa-cog me-1"></i>管理后台
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="merchant/index.html">
+                            <i class="fas fa-store me-1"></i>商家后台
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="user/index.html">
+                            <i class="fas fa-mobile-alt me-1"></i>用户小程序
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary">羽毛球场馆管理系统</h1>
+                <p class="lead text-muted">一站式羽毛球场地预订与管理解决方案</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- 系统管理后台 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm system-card" onclick="location.href='admin/index.html'">
+                    <div class="card-body text-center">
+                        <div class="system-icon mb-3">
+                            <i class="fas fa-cog fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="card-title">系统管理后台</h4>
+                        <p class="card-text text-muted">
+                            平台端管理系统，提供用户管理、场馆审核、订单监控、数据统计等功能
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>用户管理</li>
+                            <li><i class="fas fa-check text-success me-2"></i>场馆审核</li>
+                            <li><i class="fas fa-check text-success me-2"></i>订单监控</li>
+                            <li><i class="fas fa-check text-success me-2"></i>数据统计</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-primary w-100">
+                            <i class="fas fa-arrow-right me-2"></i>进入管理后台
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商家后台 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm system-card" onclick="location.href='merchant/index.html'">
+                    <div class="card-body text-center">
+                        <div class="system-icon mb-3">
+                            <i class="fas fa-store fa-3x text-success"></i>
+                        </div>
+                        <h4 class="card-title">商家后台</h4>
+                        <p class="card-text text-muted">
+                            门店端管理系统，提供场馆信息管理、场地设置、订单处理、财务统计等功能
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>场馆信息管理</li>
+                            <li><i class="fas fa-check text-success me-2"></i>场地设置</li>
+                            <li><i class="fas fa-check text-success me-2"></i>订单处理</li>
+                            <li><i class="fas fa-check text-success me-2"></i>财务统计</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-success w-100">
+                            <i class="fas fa-arrow-right me-2"></i>进入商家后台
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户小程序 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm system-card" onclick="location.href='user/index.html'">
+                    <div class="card-body text-center">
+                        <div class="system-icon mb-3">
+                            <i class="fas fa-mobile-alt fa-3x text-info"></i>
+                        </div>
+                        <h4 class="card-title">用户小程序</h4>
+                        <p class="card-text text-muted">
+                            消费端应用，提供场馆搜索、场地预订、订单管理、个人中心等功能
+                        </p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="fas fa-check text-success me-2"></i>场馆搜索</li>
+                            <li><i class="fas fa-check text-success me-2"></i>场地预订</li>
+                            <li><i class="fas fa-check text-success me-2"></i>订单管理</li>
+                            <li><i class="fas fa-check text-success me-2"></i>个人中心</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <button class="btn btn-info w-100">
+                            <i class="fas fa-arrow-right me-2"></i>进入用户小程序
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系统特色 -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">系统特色</h3>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                    <h5>安全可靠</h5>
+                    <p class="text-muted">多重安全验证，保障用户数据安全</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-mobile-alt fa-2x text-success mb-2"></i>
+                    <h5>响应式设计</h5>
+                    <p class="text-muted">适配各种设备，随时随地使用</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                    <h5>数据分析</h5>
+                    <p class="text-muted">智能数据分析，助力业务决策</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="text-center">
+                    <i class="fas fa-headset fa-2x text-warning mb-2"></i>
+                    <h5>24小时服务</h5>
+                    <p class="text-muted">全天候在线服务，及时响应需求</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>羽毛球场馆管理系统</h5>
+                    <p class="text-muted">专业的羽毛球场地预订与管理平台</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted">&copy; 2024 羽毛球场馆管理系统. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 使用本地文件确保稳定加载 -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

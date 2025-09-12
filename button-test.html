@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>按钮功能测试</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-5">按钮功能测试页面</h1>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>基础功能测试</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary me-2" onclick="testSuccess()">
+                            <i class="fas fa-check"></i> 成功提示
+                        </button>
+                        <button class="btn btn-danger me-2" onclick="testError()">
+                            <i class="fas fa-times"></i> 错误提示
+                        </button>
+                        <button class="btn btn-warning me-2" onclick="testWarning()">
+                            <i class="fas fa-exclamation"></i> 警告提示
+                        </button>
+                        <button class="btn btn-info" onclick="testInfo()">
+                            <i class="fas fa-info"></i> 信息提示
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>交互功能测试</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-success me-2" onclick="testConfirm()">
+                            <i class="fas fa-question"></i> 确认对话框
+                        </button>
+                        <button class="btn btn-secondary me-2" onclick="testLoading()">
+                            <i class="fas fa-spinner"></i> 加载动画
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="testData()">
+                            <i class="fas fa-database"></i> 数据操作
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>测试结果</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="testResult" class="alert alert-info">
+                            点击上方按钮测试功能
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <h3>访问完整系统</h3>
+                <a href="admin/index.html" class="btn btn-primary me-2" target="_blank">
+                    <i class="fas fa-cog"></i> 管理后台
+                </a>
+                <a href="merchant/index.html" class="btn btn-success me-2" target="_blank">
+                    <i class="fas fa-store"></i> 商家后台
+                </a>
+                <a href="user/index.html" class="btn btn-info" target="_blank">
+                    <i class="fas fa-mobile-alt"></i> 用户小程序
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 显示成功消息
+        function showSuccess(message) {
+            showAlert(message, 'success');
+        }
+
+        // 显示错误消息
+        function showError(message) {
+            showAlert(message, 'danger');
+        }
+
+        // 显示警告消息
+        function showWarning(message) {
+            showAlert(message, 'warning');
+        }
+
+        // 显示信息消息
+        function showInfo(message) {
+            showAlert(message, 'info');
+        }
+
+        // 通用消息显示函数
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.createElement('div');
+            alertContainer.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertContainer.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertContainer.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(alertContainer);
+            
+            // 自动移除
+            setTimeout(() => {
+                if (alertContainer.parentNode) {
+                    alertContainer.remove();
+                }
+            }, 5000);
+        }
+
+        // 确认对话框
+        function confirmAction(message, callback) {
+            if (confirm(message)) {
+                callback();
+            }
+        }
+
+        // 显示加载状态
+        function showLoading() {
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.className = 'loading-overlay';
+            loadingOverlay.innerHTML = '<div class="loading-spinner"></div>';
+            loadingOverlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; z-index: 9999;';
+            document.body.appendChild(loadingOverlay);
+        }
+
+        // 隐藏加载状态
+        function hideLoading() {
+            const loadingOverlay = document.querySelector('.loading-overlay');
+            if (loadingOverlay) {
+                loadingOverlay.remove();
+            }
+        }
+
+        // 测试函数
+        function testSuccess() {
+            showSuccess('✅ 成功提示功能正常！');
+            updateResult('成功提示测试通过');
+        }
+
+        function testError() {
+            showError('❌ 错误提示功能正常！');
+            updateResult('错误提示测试通过');
+        }
+
+        function testWarning() {
+            showWarning('⚠️ 警告提示功能正常！');
+            updateResult('警告提示测试通过');
+        }
+
+        function testInfo() {
+            showInfo('ℹ️ 信息提示功能正常！');
+            updateResult('信息提示测试通过');
+        }
+
+        function testConfirm() {
+            confirmAction('这是一个确认对话框测试，点击确定继续', () => {
+                showSuccess('确认对话框功能正常！');
+                updateResult('确认对话框测试通过');
+            });
+        }
+
+        function testLoading() {
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                showSuccess('加载动画功能正常！');
+                updateResult('加载动画测试通过');
+            }, 2000);
+        }
+
+        function testData() {
+            const testData = {
+                users: ['张三', '李四', '王五'],
+                venues: ['阳光羽毛球馆', '活力俱乐部'],
+                orders: ['ORD001', 'ORD002']
+            };
+            
+            showInfo(`数据操作测试：找到 ${testData.users.length} 个用户，${testData.venues.length} 个场馆，${testData.orders.length} 个订单`);
+            updateResult('数据操作测试通过');
+        }
+
+        function updateResult(message) {
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.innerHTML = `<strong>${message}</strong> - 时间：${new Date().toLocaleTimeString()}`;
+            resultDiv.className = 'alert alert-success';
+        }
+
+        // 页面加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('测试页面加载完成');
+            updateResult('页面加载完成，可以开始测试');
+        });
+    </script>
+
+    <style>
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
