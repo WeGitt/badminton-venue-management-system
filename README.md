@@ -42,7 +42,7 @@
 
 1. **克隆项目**
 ```bash
-git clone https://github.com/your-username/badminton-venue-management-system.git
+git clone https://github.com/WeGitt/badminton-venue-management-system.git
 cd badminton-venue-management-system
 ```
 
@@ -64,11 +64,11 @@ npm start
 
 ### 在线访问
 
-🌐 **在线演示**: [https://your-username.github.io/badminton-venue-management-system/](https://your-username.github.io/badminton-venue-management-system/)
+🌐 **在线演示**: [https://wegitt.github.io/badminton-venue-management-system/](https://wegitt.github.io/badminton-venue-management-system/)
 
-- 📊 **系统管理后台**: [管理后台](https://your-username.github.io/badminton-venue-management-system/admin/)
-- 🏪 **商家后台**: [商家后台](https://your-username.github.io/badminton-venue-management-system/merchant/)
-- 📱 **用户小程序**: [用户端](https://your-username.github.io/badminton-venue-management-system/user/)
+- 📊 **系统管理后台**: [管理后台](https://wegitt.github.io/badminton-venue-management-system/admin/)
+- 🏪 **商家后台**: [商家后台](https://wegitt.github.io/badminton-venue-management-system/merchant/)
+- 📱 **用户小程序**: [用户端](https://wegitt.github.io/badminton-venue-management-system/user/)
 
 ## 📁 项目结构
 
