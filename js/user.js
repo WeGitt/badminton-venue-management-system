@@ -1037,6 +1037,389 @@ window.showTimeSlots = showTimeSlots;
 window.bookTimeSlot = bookTimeSlot;
 window.quickBook = quickBook;
 
+// 智能推荐功能
+function refreshRecommendations() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        
+        // 模拟推荐更新
+        const recommendations = [
+            {
+                venue: '阳光羽毛球馆',
+                reason: '您经常预订的场馆，距离您1.2公里',
+                distance: '1.2公里',
+                match: 95
+            },
+            {
+                venue: '活力羽毛球俱乐部',
+                reason: '评分4.5分，价格优惠20%',
+                distance: '2.1公里',
+                match: 88
+            }
+        ];
+        
+        updateRecommendations(recommendations);
+        showSuccess('推荐已更新');
+    }, 1000);
+}
+
+// 更新推荐显示
+function updateRecommendations(recommendations) {
+    const cards = document.querySelectorAll('.venue-card');
+    cards.forEach((card, index) => {
+        if (recommendations[index]) {
+            const rec = recommendations[index];
+            const reasonElement = card.querySelector('.venue-recommendation-reason small');
+            if (reasonElement) {
+                reasonElement.innerHTML = `<i class="fas fa-thumbs-up me-1"></i>${rec.reason}`;
+            }
+        }
+    });
+}
+
+// 个性化推荐设置
+function customizeRecommendations() {
+    const modal = document.createElement('div');
+    modal.className = 'modal fade';
+    modal.innerHTML = `
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">个性化推荐设置</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">偏好距离</label>
+                        <select class="form-select">
+                            <option>1公里内</option>
+                            <option>3公里内</option>
+                            <option>5公里内</option>
+                            <option>不限距离</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">价格偏好</label>
+                        <select class="form-select">
+                            <option>经济实惠</option>
+                            <option>性价比高</option>
+                            <option>高端品质</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">设施偏好</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="parking" checked>
+                            <label class="form-check-label" for="parking">免费停车</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="aircon" checked>
+                            <label class="form-check-label" for="aircon">空调</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="wifi">
+                            <label class="form-check-label" for="wifi">WiFi</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRecommendationSettings()">保存设置</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+    
+    modal.addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(modal);
+    });
+}
+
+// 保存推荐设置
+function saveRecommendationSettings() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('个性化设置已保存');
+        bootstrap.Modal.getInstance(document.querySelector('.modal')).hide();
+    }, 1000);
+}
+
+// 快速预订功能
+function quickBookNow() {
+    // 获取当前时间和下一个可用时段
+    const now = new Date();
+    const nextHour = new Date(now.getTime() + 60 * 60 * 1000);
+    const timeSlot = `${nextHour.getHours().toString().padStart(2, '0')}:00-${(nextHour.getHours() + 2).toString().padStart(2, '0')}:00`;
+    
+    // 显示快速预订确认
+    const modal = document.createElement('div');
+    modal.className = 'modal fade';
+    modal.innerHTML = `
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">快速预订</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-bolt text-warning" style="font-size: 2rem;"></i>
+                    </div>
+                    <h6 class="text-center mb-3">为您找到最近的可用场地</h6>
+                    <div class="venue-quick-info p-3 bg-light rounded mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">阳光羽毛球馆 - 场地A</h6>
+                                <small class="text-muted">距离您1.2公里</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold text-primary">¥60/小时</div>
+                                <small class="text-muted">2小时</small>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <small class="text-success">
+                                <i class="fas fa-clock me-1"></i>
+                                时间：${timeSlot}
+                            </small>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>总计：</span>
+                        <span class="text-primary">¥120</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmQuickBook()">确认预订</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+    
+    modal.addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(modal);
+    });
+}
+
+// 确认快速预订
+function confirmQuickBook() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('快速预订成功！');
+        bootstrap.Modal.getInstance(document.querySelector('.modal')).hide();
+        
+        // 跳转到订单页面
+        setTimeout(() => {
+            showOrders();
+        }, 1000);
+    }, 1500);
+}
+
+// 预订明天
+function bookForTomorrow() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowStr = tomorrow.toISOString().split('T')[0];
+    
+    showInfo(`跳转到明天(${tomorrowStr})的预订页面`);
+    // 这里可以跳转到明天的预订页面
+}
+
+// 增强搜索功能
+function searchVenuesEnhanced() {
+    const searchInput = document.getElementById('search-input');
+    const dateSelect = document.getElementById('date-select');
+    const timeSelect = document.getElementById('time-select');
+    
+    if (searchInput) {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const date = dateSelect ? dateSelect.value : '';
+        const time = timeSelect ? timeSelect.value : '';
+        
+        if (!searchTerm && !date && !time) {
+            showWarning('请输入搜索条件');
+            return;
+        }
+        
+        showLoading();
+        setTimeout(() => {
+            hideLoading();
+            
+            // 模拟搜索结果
+            const searchResults = [
+                {
+                    name: '阳光羽毛球馆',
+                    address: '北京市朝阳区建国路88号',
+                    rating: 4.8,
+                    price: 60,
+                    distance: '1.2公里',
+                    available: true
+                },
+                {
+                    name: '活力羽毛球俱乐部',
+                    address: '上海市浦东新区世纪大道123号',
+                    rating: 4.5,
+                    price: 80,
+                    distance: '2.1公里',
+                    available: true
+                }
+            ];
+            
+            updateSearchResults(searchResults);
+            showInfo(`找到 ${searchResults.length} 个符合条件的场馆`);
+        }, 500);
+    }
+}
+
+// 更新搜索结果
+function updateSearchResults(results) {
+    const venueContainer = document.querySelector('#home-section .row.g-3');
+    if (venueContainer) {
+        venueContainer.innerHTML = results.map(venue => `
+            <div class="col-12">
+                <div class="venue-card" onclick="showVenueDetail('${venue.name}')">
+                    <div class="venue-image">
+                        <img src="../images/venue-card.svg" class="img-fluid rounded" alt="场馆图片">
+                        <div class="venue-badge">
+                            <span class="badge ${venue.available ? 'bg-success' : 'bg-danger'}">${venue.available ? '营业中' : '已满'}</span>
+                        </div>
+                    </div>
+                    <div class="venue-info p-3">
+                        <h6 class="fw-bold mb-1">${venue.name}</h6>
+                        <p class="text-muted small mb-2">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            ${venue.address}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="venue-rating">
+                                <div class="text-warning">
+                                    ${'★'.repeat(Math.floor(venue.rating))}${'☆'.repeat(5-Math.floor(venue.rating))}
+                                </div>
+                                <span class="text-muted small ms-1">${venue.rating}分</span>
+                            </div>
+                            <div class="venue-price">
+                                <span class="text-primary fw-bold">¥${venue.price}/小时</span>
+                            </div>
+                        </div>
+                        <div class="venue-features mt-2">
+                            <span class="badge bg-light text-dark me-1">距离${venue.distance}</span>
+                            <span class="badge bg-light text-dark me-1">免费停车</span>
+                            <span class="badge bg-light text-dark">空调</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+// 订单管理功能
+function loadMoreOrders() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        
+        // 模拟加载更多订单
+        const orderContainer = document.querySelector('.order-list');
+        const newOrder = document.createElement('div');
+        newOrder.className = 'order-card mb-3';
+        newOrder.innerHTML = `
+            <div class="order-header p-3 border-bottom">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">订单号：ORD20240110001</span>
+                    <span class="badge bg-success">已完成</span>
+                </div>
+                <p class="text-muted small mb-0">2024-01-10 14:00</p>
+            </div>
+            <div class="order-body p-3">
+                <div class="row">
+                    <div class="col-8">
+                        <h6 class="fw-bold mb-1">阳光羽毛球馆</h6>
+                        <p class="text-muted small mb-1">场地C</p>
+                        <p class="text-muted small mb-0">2024-01-10 14:00-16:00</p>
+                    </div>
+                    <div class="col-4 text-end">
+                        <p class="fw-bold text-primary mb-0">¥110</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-footer p-3 border-top">
+                <div class="d-flex justify-content-between">
+                    <button class="btn btn-outline-primary btn-sm" onclick="rebookOrder('ORD20240110001')">再次预订</button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="rateVenue('ORD20240110001')">评价</button>
+                </div>
+            </div>
+        `;
+        
+        // 插入到加载更多按钮之前
+        const loadMoreBtn = document.querySelector('.order-list .text-center');
+        orderContainer.insertBefore(newOrder, loadMoreBtn);
+        
+        showSuccess('已加载更多订单');
+    }, 1000);
+}
+
+function viewOrderDetail(orderId) {
+    showInfo(`查看订单详情：${orderId}`);
+    // 这里可以跳转到订单详情页面
+}
+
+function filterOrdersByStatus(status) {
+    const orderCards = document.querySelectorAll('.order-card');
+    const tabs = document.querySelectorAll('.order-tabs .btn');
+    
+    // 更新标签状态
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // 过滤订单
+    orderCards.forEach(card => {
+        const badge = card.querySelector('.badge');
+        if (status === 'all' || badge.textContent.includes(getStatusText(status))) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+function getStatusText(status) {
+    const statusMap = {
+        'all': '全部',
+        'pending': '待支付',
+        'booked': '已预订',
+        'completed': '已完成'
+    };
+    return statusMap[status] || '全部';
+}
+
+// 订单标签切换
+function switchOrderTab(status) {
+    const tabs = document.querySelectorAll('.order-tabs .btn');
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    filterOrdersByStatus(status);
+}
+
+// 导出新的全局函数
+window.loadMoreOrders = loadMoreOrders;
+window.viewOrderDetail = viewOrderDetail;
+window.filterOrdersByStatus = filterOrdersByStatus;
+window.switchOrderTab = switchOrderTab;
+
 // 为时间选择按钮添加事件监听
 document.addEventListener('DOMContentLoaded', function() {
     const timeSlots = document.querySelectorAll('.time-slot');

@@ -39,7 +39,7 @@
                     <h5 class="mb-3">寻找羽毛球场地</h5>
                     <div class="row g-2">
                         <div class="col-8">
-                            <input type="text" class="form-control" placeholder="输入场馆名称或地址">
+                            <input type="text" class="form-control" placeholder="输入场馆名称或地址" id="search-input">
                         </div>
                         <div class="col-4">
                             <button class="btn btn-light w-100" onclick="searchVenues()">
@@ -49,7 +49,7 @@
                     </div>
                     <div class="row g-2 mt-2">
                         <div class="col-6">
-                            <select class="form-select">
+                            <select class="form-select" id="date-select">
                                 <option>选择日期</option>
                                 <option>今天</option>
                                 <option>明天</option>
@@ -57,12 +57,22 @@
                             </select>
                         </div>
                         <div class="col-6">
-                            <select class="form-select">
+                            <select class="form-select" id="time-select">
                                 <option>选择时间</option>
                                 <option>上午 (9:00-12:00)</option>
                                 <option>下午 (12:00-18:00)</option>
                                 <option>晚上 (18:00-22:00)</option>
                             </select>
+                        </div>
+                    </div>
+                    
+                    <!-- 智能推荐标签 -->
+                    <div class="mt-3">
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark">附近推荐</span>
+                            <span class="badge bg-light text-dark">价格优惠</span>
+                            <span class="badge bg-light text-dark">评分最高</span>
+                            <span class="badge bg-light text-dark">24小时营业</span>
                         </div>
                     </div>
                 </div>
@@ -71,8 +81,26 @@
             <!-- 推荐场馆 -->
             <div class="container-fluid p-3">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="mb-0 fw-bold">推荐场馆</h6>
-                    <a href="#" class="text-primary small">查看更多</a>
+                    <h6 class="mb-0 fw-bold">为您推荐</h6>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-primary" onclick="refreshRecommendations()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <a href="#" class="text-primary small">查看更多</a>
+                    </div>
+                </div>
+                
+                <!-- 个性化推荐 -->
+                <div class="mb-3">
+                    <div class="alert alert-info d-flex align-items-center" role="alert">
+                        <i class="fas fa-magic me-2"></i>
+                        <div class="flex-grow-1">
+                            <small>基于您的预订历史，为您推荐最适合的场馆</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-info" onclick="customizeRecommendations()">
+                            个性化
+                        </button>
+                    </div>
                 </div>
                 
                 <div class="row g-3">
@@ -82,6 +110,9 @@
                                 <img src="../images/venue-card.svg" class="img-fluid rounded" alt="场馆图片">
                                 <div class="venue-badge">
                                     <span class="badge bg-success">营业中</span>
+                                </div>
+                                <div class="venue-recommendation">
+                                    <span class="badge bg-warning">推荐</span>
                                 </div>
                             </div>
                             <div class="venue-info p-3">
@@ -109,6 +140,12 @@
                                     <span class="badge bg-light text-dark me-1">8个场地</span>
                                     <span class="badge bg-light text-dark me-1">免费停车</span>
                                     <span class="badge bg-light text-dark">空调</span>
+                                </div>
+                                <div class="venue-recommendation-reason mt-2">
+                                    <small class="text-success">
+                                        <i class="fas fa-thumbs-up me-1"></i>
+                                        您经常预订的场馆，距离您1.2公里
+                                    </small>
                                 </div>
                             </div>
                         </div>
@@ -150,6 +187,25 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速预订 -->
+            <div class="container-fluid p-3">
+                <h6 class="fw-bold mb-3">快速预订</h6>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <button class="btn btn-outline-primary w-100 p-3" onclick="quickBookNow()">
+                            <i class="fas fa-bolt mb-2 d-block"></i>
+                            <small>立即预订</small>
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-success w-100 p-3" onclick="bookForTomorrow()">
+                            <i class="fas fa-calendar-plus mb-2 d-block"></i>
+                            <small>预订明天</small>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -425,14 +481,73 @@
 
                 <div class="order-tabs mb-3">
                     <div class="btn-group w-100" role="group">
-                        <button type="button" class="btn btn-outline-primary active">全部</button>
-                        <button type="button" class="btn btn-outline-primary">待支付</button>
-                        <button type="button" class="btn btn-outline-primary">已预订</button>
-                        <button type="button" class="btn btn-outline-primary">已完成</button>
+                        <button type="button" class="btn btn-outline-primary active" onclick="switchOrderTab('all')">全部</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="switchOrderTab('pending')">待支付</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="switchOrderTab('booked')">已预订</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="switchOrderTab('completed')">已完成</button>
                     </div>
                 </div>
 
                 <div class="order-list">
+                    <!-- 待支付订单 -->
+                    <div class="order-card mb-3">
+                        <div class="order-header p-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">订单号：ORD20240120001</span>
+                                <span class="badge bg-warning">待支付</span>
+                            </div>
+                            <p class="text-muted small mb-0">2024-01-20 14:30</p>
+                        </div>
+                        <div class="order-body p-3">
+                            <div class="row">
+                                <div class="col-8">
+                                    <h6 class="fw-bold mb-1">活力羽毛球俱乐部</h6>
+                                    <p class="text-muted small mb-1">VIP场地C</p>
+                                    <p class="text-muted small mb-0">2024-01-21 16:00-18:00</p>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <p class="fw-bold text-primary mb-0">¥160</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer p-3 border-top">
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-danger btn-sm" onclick="payOrder('ORD20240120001')">立即支付</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="cancelOrder('ORD20240120001')">取消订单</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 已预订订单 -->
+                    <div class="order-card mb-3">
+                        <div class="order-header p-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">订单号：ORD20240119001</span>
+                                <span class="badge bg-info">已预订</span>
+                            </div>
+                            <p class="text-muted small mb-0">2024-01-19 10:15</p>
+                        </div>
+                        <div class="order-body p-3">
+                            <div class="row">
+                                <div class="col-8">
+                                    <h6 class="fw-bold mb-1">阳光羽毛球馆</h6>
+                                    <p class="text-muted small mb-1">场地B</p>
+                                    <p class="text-muted small mb-0">2024-01-22 19:00-21:00</p>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <p class="fw-bold text-primary mb-0">¥120</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer p-3 border-top">
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-primary btn-sm" onclick="viewOrderDetail('ORD20240119001')">查看详情</button>
+                                <button class="btn btn-outline-warning btn-sm" onclick="cancelOrder('ORD20240119001')">取消预订</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 已完成订单 -->
                     <div class="order-card mb-3">
                         <div class="order-header p-3 border-bottom">
                             <div class="d-flex justify-content-between align-items-center">
@@ -455,10 +570,46 @@
                         </div>
                         <div class="order-footer p-3 border-top">
                             <div class="d-flex justify-content-between">
-                                <button class="btn btn-outline-primary btn-sm">再次预订</button>
-                                <button class="btn btn-outline-secondary btn-sm">评价</button>
+                                <button class="btn btn-outline-primary btn-sm" onclick="rebookOrder('ORD20240115001')">再次预订</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="rateVenue('ORD20240115001')">评价</button>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- 更多已完成订单 -->
+                    <div class="order-card mb-3">
+                        <div class="order-header p-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">订单号：ORD20240112001</span>
+                                <span class="badge bg-success">已完成</span>
+                            </div>
+                            <p class="text-muted small mb-0">2024-01-12 16:00</p>
+                        </div>
+                        <div class="order-body p-3">
+                            <div class="row">
+                                <div class="col-8">
+                                    <h6 class="fw-bold mb-1">活力羽毛球俱乐部</h6>
+                                    <p class="text-muted small mb-1">训练场1</p>
+                                    <p class="text-muted small mb-0">2024-01-12 16:00-18:00</p>
+                                </div>
+                                <div class="col-4 text-end">
+                                    <p class="fw-bold text-primary mb-0">¥140</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-footer p-3 border-top">
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-primary btn-sm" onclick="rebookOrder('ORD20240112001')">再次预订</button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="rateVenue('ORD20240112001')">评价</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 加载更多按钮 -->
+                    <div class="text-center mt-3">
+                        <button class="btn btn-outline-primary" onclick="loadMoreOrders()">
+                            <i class="fas fa-plus me-1"></i>加载更多订单
+                        </button>
                     </div>
 
                     <div class="order-card mb-3">

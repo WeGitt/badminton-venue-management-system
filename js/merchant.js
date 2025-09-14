@@ -1102,6 +1102,164 @@ function getStatusText(status) {
     return statusTexts[status] || status;
 }
 
+// 实时数据更新
+function updateMerchantRealTimeData() {
+    // 更新实时状态指示器
+    const currentUsage = document.getElementById('current-usage');
+    const todayBookingsMerchant = document.getElementById('today-bookings-merchant');
+    const pendingBookings = document.getElementById('pending-bookings');
+    
+    if (currentUsage) {
+        const usage = Math.floor(Math.random() * 20) + 70; // 70-90%
+        currentUsage.textContent = usage + '%';
+    }
+    
+    if (todayBookingsMerchant) {
+        const bookings = parseInt(todayBookingsMerchant.textContent);
+        const change = Math.floor(Math.random() * 3);
+        todayBookingsMerchant.textContent = bookings + change;
+    }
+    
+    if (pendingBookings) {
+        const pending = Math.floor(Math.random() * 5);
+        pendingBookings.textContent = pending;
+    }
+    
+    // 更新统计卡片
+    updateMerchantStats();
+}
+
+// 更新商家统计
+function updateMerchantStats() {
+    const stats = [
+        { id: 'today-bookings-count', change: 1, max: 5 },
+        { id: 'today-revenue-merchant', change: 50, max: 200, prefix: '¥' },
+        { id: 'active-users-merchant', change: 1, max: 3 },
+        { id: 'avg-rating-merchant', change: 0.1, max: 0.3, decimal: true }
+    ];
+    
+    stats.forEach(stat => {
+        const element = document.getElementById(stat.id);
+        if (element) {
+            const currentValue = parseFloat(element.textContent.replace(/[^\d.]/g, ''));
+            const change = Math.random() * stat.change;
+            const newValue = stat.decimal ? 
+                (currentValue + change).toFixed(1) : 
+                Math.floor(currentValue + change);
+            
+            if (stat.prefix) {
+                element.textContent = stat.prefix + newValue.toLocaleString();
+            } else {
+                element.textContent = newValue;
+            }
+        }
+    });
+}
+
+// 刷新商家数据
+function refreshMerchantData() {
+    showLoading();
+    setTimeout(() => {
+        updateMerchantRealTimeData();
+        hideLoading();
+        showSuccess('数据已刷新');
+    }, 1000);
+}
+
+// 生成智能推荐
+function generateRecommendations() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        
+        // 模拟AI推荐结果
+        const recommendations = [
+            {
+                type: 'pricing',
+                title: '价格优化',
+                description: '建议在18:00-20:00时段提高价格15%',
+                impact: '+¥1,200/月',
+                color: 'success'
+            },
+            {
+                type: 'hours',
+                title: '时段调整',
+                description: '建议延长营业时间至23:00',
+                impact: '+¥800/月',
+                color: 'info'
+            },
+            {
+                type: 'marketing',
+                title: '营销活动',
+                description: '建议推出会员充值优惠活动',
+                impact: '+¥2,000/月',
+                color: 'warning'
+            }
+        ];
+        
+        updateRecommendations(recommendations);
+        showSuccess('智能推荐已生成');
+    }, 2000);
+}
+
+// 更新推荐显示
+function updateRecommendations(recommendations) {
+    const cards = document.querySelectorAll('.recommendation-card');
+    cards.forEach((card, index) => {
+        if (recommendations[index]) {
+            const rec = recommendations[index];
+            const title = card.querySelector('h6');
+            const description = card.querySelector('p');
+            const impact = card.querySelector('.text-success, .text-info, .text-warning');
+            
+            if (title) title.textContent = rec.title;
+            if (description) description.textContent = rec.description;
+            if (impact) {
+                impact.textContent = `预计增收: ${rec.impact}`;
+                impact.className = `text-${rec.color}`;
+            }
+        }
+    });
+}
+
+// 应用推荐
+function applyRecommendation(type) {
+    const recommendations = {
+        'pricing': '价格优化建议已应用，系统将在下个计费周期生效',
+        'hours': '营业时间调整已应用，新的营业时间已更新',
+        'marketing': '营销活动已创建，请前往营销管理页面配置详情'
+    };
+    
+    confirmAction(`确定要应用${type === 'pricing' ? '价格优化' : type === 'hours' ? '时段调整' : '营销活动'}建议吗？`, () => {
+        showLoading();
+        setTimeout(() => {
+            hideLoading();
+            showSuccess(recommendations[type] || '建议已应用');
+        }, 1500);
+    });
+}
+
+// 查看全部推荐
+function viewAllRecommendations() {
+    showInfo('跳转到推荐管理页面');
+    // 这里可以跳转到专门的推荐管理页面
+}
+
+// 改变图表周期
+function changeChartPeriod(period) {
+    const buttons = document.querySelectorAll('.chart-header .btn-group-sm .btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    showInfo(`已切换到${period === 'week' ? '周' : period === 'month' ? '月' : '年'}视图`);
+    
+    // 这里可以重新加载图表数据
+    console.log(`图表周期切换到: ${period}`);
+}
+
+// 启动实时更新
+setInterval(updateMerchantRealTimeData, 30000); // 每30秒更新一次
+
 // 导出全局函数
 window.addCourt = addCourt;
 window.editVenue = editVenue;
@@ -1131,3 +1289,9 @@ window.previewLayout = previewLayout;
 window.editCourtName = editCourtName;
 window.selectCourt = selectCourt;
 window.deleteCourtFromLayout = deleteCourtFromLayout;
+window.updateMerchantRealTimeData = updateMerchantRealTimeData;
+window.refreshMerchantData = refreshMerchantData;
+window.generateRecommendations = generateRecommendations;
+window.applyRecommendation = applyRecommendation;
+window.viewAllRecommendations = viewAllRecommendations;
+window.changeChartPeriod = changeChartPeriod;

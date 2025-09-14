@@ -30,21 +30,33 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#users" data-section="users">
-                                <i class="fas fa-users"></i>
-                                用户管理
-                            </a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" href="#venues" data-section="venues">
                                 <i class="fas fa-building"></i>
                                 场馆管理
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link" href="#users" data-section="users">
+                                <i class="fas fa-users"></i>
+                                用户管理
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" href="#orders" data-section="orders">
                                 <i class="fas fa-shopping-cart"></i>
                                 订单管理
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#members" data-section="members">
+                                <i class="fas fa-crown"></i>
+                                会员管理
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#coupons" data-section="coupons">
+                                <i class="fas fa-ticket-alt"></i>
+                                优惠券管理
                             </a>
                         </li>
                         <li class="nav-item">
@@ -65,13 +77,6 @@
 
             <!-- 主内容区域 -->
             <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
-                <!-- 面包屑导航 -->
-                <nav aria-label="breadcrumb" class="mb-3">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#" onclick="showSection('dashboard')">首页</a></li>
-                        <li class="breadcrumb-item active" id="breadcrumb-current">仪表盘</li>
-                    </ol>
-                </nav>
 
                 <!-- 顶部导航 -->
                 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
@@ -111,8 +116,14 @@
                                         <button class="btn btn-sm btn-outline-success me-2" onclick="showSection('venues')">
                                             <i class="fas fa-building"></i> 场馆管理
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="showSection('orders')">
+                                        <button class="btn btn-sm btn-outline-info me-2" onclick="showSection('orders')">
                                             <i class="fas fa-shopping-cart"></i> 订单管理
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-2" onclick="showSection('members')">
+                                            <i class="fas fa-crown"></i> 会员管理
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary me-2" onclick="showSection('coupons')">
+                                            <i class="fas fa-ticket-alt"></i> 优惠券管理
                                         </button>
                                     </div>
                                 </div>
@@ -123,6 +134,24 @@
 
                 <!-- 仪表盘内容 -->
                 <div id="dashboard-section" class="content-section">
+                    <!-- 实时状态指示器 -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="alert alert-info d-flex align-items-center" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <div class="flex-grow-1">
+                                    <strong>系统状态：</strong> 正常运行 | 
+                                    <strong>在线用户：</strong> <span id="online-users">156</span> 人 | 
+                                    <strong>今日预订：</strong> <span id="today-bookings">89</span> 单 | 
+                                    <strong>最后更新：</strong> <span id="last-update">刚刚</span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-info" onclick="refreshRealTimeData()">
+                                    <i class="fas fa-sync-alt"></i> 刷新
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 关键指标卡片 -->
                     <div class="row mb-4">
                         <div class="col-xl-3 col-md-6 mb-4">
@@ -132,15 +161,15 @@
                                         <i class="fas fa-users"></i>
                                     </div>
                                     <div class="ms-3 flex-grow-1">
-                                        <div class="stat-number">1,234</div>
+                                        <div class="stat-number" id="total-users">1,234</div>
                                         <div class="stat-label">总用户数</div>
                                         <div class="stat-change text-success">
-                                            <i class="fas fa-arrow-up"></i> +12.5%
+                                            <i class="fas fa-arrow-up"></i> <span id="user-growth">+12.5%</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="stat-footer">
-                                    <small class="text-muted">较上月增长 138 人</small>
+                                    <small class="text-muted">较上月增长 <span id="user-growth-count">138</span> 人</small>
                                 </div>
                             </div>
                         </div>
@@ -151,15 +180,15 @@
                                         <i class="fas fa-building"></i>
                                     </div>
                                     <div class="ms-3 flex-grow-1">
-                                        <div class="stat-number">56</div>
+                                        <div class="stat-number" id="total-venues">56</div>
                                         <div class="stat-label">入驻场馆</div>
                                         <div class="stat-change text-success">
-                                            <i class="fas fa-arrow-up"></i> +8.2%
+                                            <i class="fas fa-arrow-up"></i> <span id="venue-growth">+8.2%</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="stat-footer">
-                                    <small class="text-muted">本月新增 4 家</small>
+                                    <small class="text-muted">本月新增 <span id="venue-growth-count">4</span> 家</small>
                                 </div>
                             </div>
                         </div>
@@ -170,15 +199,15 @@
                                         <i class="fas fa-shopping-cart"></i>
                                     </div>
                                     <div class="ms-3 flex-grow-1">
-                                        <div class="stat-number">2,890</div>
+                                        <div class="stat-number" id="total-orders">2,890</div>
                                         <div class="stat-label">总订单数</div>
                                         <div class="stat-change text-success">
-                                            <i class="fas fa-arrow-up"></i> +15.3%
+                                            <i class="fas fa-arrow-up"></i> <span id="order-growth">+15.3%</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="stat-footer">
-                                    <small class="text-muted">今日订单 89 个</small>
+                                    <small class="text-muted">今日订单 <span id="today-orders">89</span> 个</small>
                                 </div>
                             </div>
                         </div>
@@ -189,15 +218,15 @@
                                         <i class="fas fa-dollar-sign"></i>
                                     </div>
                                     <div class="ms-3 flex-grow-1">
-                                        <div class="stat-number">¥89,456</div>
+                                        <div class="stat-number" id="total-revenue">¥89,456</div>
                                         <div class="stat-label">总收入</div>
                                         <div class="stat-change text-success">
-                                            <i class="fas fa-arrow-up"></i> +18.7%
+                                            <i class="fas fa-arrow-up"></i> <span id="revenue-growth">+18.7%</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="stat-footer">
-                                    <small class="text-muted">今日收入 ¥3,240</small>
+                                    <small class="text-muted">今日收入 <span id="today-revenue">¥3,240</span></small>
                                 </div>
                             </div>
                         </div>
@@ -240,6 +269,63 @@
                                     <div class="insight-item d-flex justify-content-between">
                                         <span class="text-muted">其他城市</span>
                                         <span class="fw-bold">45%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 智能分析和预测 -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="chart-container">
+                                <div class="chart-header d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h5 class="mb-1">智能分析报告</h5>
+                                        <p class="text-muted mb-0">AI驱动的业务洞察和预测</p>
+                                    </div>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary" onclick="generateAIAnalysis()">
+                                            <i class="fas fa-brain me-1"></i>生成分析
+                                        </button>
+                                        <button class="btn btn-outline-secondary" onclick="exportAnalysis()">
+                                            <i class="fas fa-download me-1"></i>导出报告
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="analysis-card text-center p-3">
+                                            <div class="analysis-icon bg-primary text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <h6 class="mb-1">收入预测</h6>
+                                            <p class="text-muted small mb-1">下月预计收入</p>
+                                            <h5 class="text-success mb-0">¥95,200</h5>
+                                            <small class="text-success">+6.4% 增长</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="analysis-card text-center p-3">
+                                            <div class="analysis-icon bg-info text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-users"></i>
+                                            </div>
+                                            <h6 class="mb-1">用户增长</h6>
+                                            <p class="text-muted small mb-1">预计新增用户</p>
+                                            <h5 class="text-info mb-0">156</h5>
+                                            <small class="text-info">+12.6% 增长</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="analysis-card text-center p-3">
+                                            <div class="analysis-icon bg-warning text-white rounded-circle mx-auto mb-2" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <h6 class="mb-1">风险预警</h6>
+                                            <p class="text-muted small mb-1">需要关注的问题</p>
+                                            <h5 class="text-warning mb-0">3</h5>
+                                            <small class="text-warning">中等风险</small>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -607,6 +693,292 @@
                     </div>
                 </div>
 
+                <!-- 会员管理内容 -->
+                <div id="members-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h4>会员管理</h4>
+                        <p class="text-muted mb-0">会员信息管理和等级维护</p>
+                    </div>
+                    
+                    <!-- 会员统计卡片 -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="total-members">1,456</div>
+                                    <div class="stat-label">总会员数</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="member-growth">+12.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="vip-members">234</div>
+                                    <div class="stat-label">VIP会员</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="vip-growth">+8.3%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="active-members">1,123</div>
+                                    <div class="stat-label">活跃会员</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="active-growth">+15.2%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="member-revenue">¥45,678</div>
+                                    <div class="stat-label">会员收入</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="revenue-growth">+18.7%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 会员列表 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5 class="mb-0">会员列表</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-2">
+                                        <select class="form-select form-select-sm" id="member-filter">
+                                            <option value="">全部会员</option>
+                                            <option value="vip">VIP会员</option>
+                                            <option value="active">活跃会员</option>
+                                            <option value="inactive">非活跃会员</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="搜索会员..." id="member-search">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>会员ID</th>
+                                            <th>姓名</th>
+                                            <th>手机号</th>
+                                            <th>等级</th>
+                                            <th>积分</th>
+                                            <th>余额</th>
+                                            <th>注册时间</th>
+                                            <th>状态</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="members-table-body">
+                                        <tr>
+                                            <td>M001</td>
+                                            <td>张三</td>
+                                            <td>138****1234</td>
+                                            <td><span class="badge bg-warning">VIP</span></td>
+                                            <td>2,580</td>
+                                            <td>¥1,200</td>
+                                            <td>2024-01-15</td>
+                                            <td><span class="badge bg-success">活跃</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="editMember('M001')">编辑</button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="deleteMember('M001')">删除</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>M002</td>
+                                            <td>李四</td>
+                                            <td>139****5678</td>
+                                            <td><span class="badge bg-secondary">普通</span></td>
+                                            <td>850</td>
+                                            <td>¥300</td>
+                                            <td>2024-02-20</td>
+                                            <td><span class="badge bg-success">活跃</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="editMember('M002')">编辑</button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="deleteMember('M002')">删除</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 优惠券管理内容 -->
+                <div id="coupons-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h4>优惠券管理</h4>
+                        <p class="text-muted mb-0">优惠券创建、发放和使用管理</p>
+                    </div>
+                    
+                    <!-- 优惠券统计卡片 -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="total-coupons">156</div>
+                                    <div class="stat-label">优惠券总数</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="coupon-growth">+5.2%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="used-coupons">89</div>
+                                    <div class="stat-label">已使用</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="used-growth">+12.8%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="active-coupons">67</div>
+                                    <div class="stat-label">有效优惠券</div>
+                                    <div class="stat-change negative">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span id="active-growth">-2.1%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="coupon-discount">¥8,900</div>
+                                    <div class="stat-label">优惠金额</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="discount-growth">+25.3%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 优惠券列表 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5 class="mb-0">优惠券列表</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-2">
+                                        <select class="form-select form-select-sm" id="coupon-filter">
+                                            <option value="">全部优惠券</option>
+                                            <option value="active">有效</option>
+                                            <option value="expired">已过期</option>
+                                            <option value="used">已使用</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="搜索优惠券..." id="coupon-search">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>优惠券ID</th>
+                                            <th>名称</th>
+                                            <th>类型</th>
+                                            <th>折扣</th>
+                                            <th>使用条件</th>
+                                            <th>有效期</th>
+                                            <th>使用次数</th>
+                                            <th>状态</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="coupons-table-body">
+                                        <tr>
+                                            <td>C001</td>
+                                            <td>新用户专享</td>
+                                            <td><span class="badge bg-primary">满减券</span></td>
+                                            <td>满100减20</td>
+                                            <td>新用户</td>
+                                            <td>2024-12-31</td>
+                                            <td>45/100</td>
+                                            <td><span class="badge bg-success">有效</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="editCoupon('C001')">编辑</button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCoupon('C001')">删除</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>C002</td>
+                                            <td>周末特惠</td>
+                                            <td><span class="badge bg-warning">折扣券</span></td>
+                                            <td>8折</td>
+                                            <td>周末使用</td>
+                                            <td>2024-12-31</td>
+                                            <td>23/50</td>
+                                            <td><span class="badge bg-success">有效</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="editCoupon('C002')">编辑</button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCoupon('C002')">删除</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 系统设置内容 -->
                 <div id="settings-section" class="content-section" style="display: none;">
                     <div class="content-header">
@@ -644,9 +1016,222 @@
                 </div>
             </main>
         </div>
-    </div>
+                </div>
 
-    <!-- 添加用户模态框 -->
+                <!-- 安全管理内容 -->
+                <div id="security-section" class="content-section" style="display: none;">
+                    <div class="content-header">
+                        <h4>安全管理</h4>
+                        <p class="text-muted mb-0">系统安全配置和访问控制</p>
+                    </div>
+                    
+                    <!-- 安全状态卡片 -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="security-score">95</div>
+                                    <div class="stat-label">安全评分</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="security-growth">+2.1%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="security-alerts">3</div>
+                                    <div class="stat-label">安全警告</div>
+                                    <div class="stat-change negative">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span id="alert-growth">-1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="active-sessions">12</div>
+                                    <div class="stat-label">活跃会话</div>
+                                    <div class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span id="session-growth">+3</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="failed-logins">2</div>
+                                    <div class="stat-label">失败登录</div>
+                                    <div class="stat-change negative">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span id="login-growth">-5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 安全配置 -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">密码策略</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">最小密码长度</label>
+                                        <input type="number" class="form-control" value="8" min="6" max="20">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">密码复杂度要求</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="require-uppercase" checked>
+                                            <label class="form-check-label" for="require-uppercase">包含大写字母</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="require-lowercase" checked>
+                                            <label class="form-check-label" for="require-lowercase">包含小写字母</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="require-numbers" checked>
+                                            <label class="form-check-label" for="require-numbers">包含数字</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="require-symbols">
+                                            <label class="form-check-label" for="require-symbols">包含特殊字符</label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">密码有效期（天）</label>
+                                        <input type="number" class="form-control" value="90" min="30" max="365">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="savePasswordPolicy()">保存设置</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">访问控制</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">会话超时时间（分钟）</label>
+                                        <input type="number" class="form-control" value="30" min="5" max="480">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">最大登录尝试次数</label>
+                                        <input type="number" class="form-control" value="5" min="3" max="10">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">账户锁定时间（分钟）</label>
+                                        <input type="number" class="form-control" value="15" min="5" max="60">
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="enable-2fa" checked>
+                                            <label class="form-check-label" for="enable-2fa">启用双因素认证</label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="enable-ip-whitelist">
+                                            <label class="form-check-label" for="enable-ip-whitelist">启用IP白名单</label>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="saveAccessControl()">保存设置</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 安全日志 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h5 class="mb-0">安全日志</h5>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-2">
+                                        <select class="form-select form-select-sm" id="log-filter">
+                                            <option value="">全部日志</option>
+                                            <option value="login">登录日志</option>
+                                            <option value="security">安全事件</option>
+                                            <option value="error">错误日志</option>
+                                        </select>
+                                        <button class="btn btn-sm btn-outline-secondary" onclick="exportSecurityLogs()">
+                                            <i class="fas fa-download"></i> 导出
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>时间</th>
+                                            <th>用户</th>
+                                            <th>事件类型</th>
+                                            <th>IP地址</th>
+                                            <th>描述</th>
+                                            <th>状态</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="security-logs-body">
+                                        <tr>
+                                            <td>2024-01-15 14:30:25</td>
+                                            <td>admin</td>
+                                            <td><span class="badge bg-success">登录成功</span></td>
+                                            <td>192.168.1.100</td>
+                                            <td>管理员登录系统</td>
+                                            <td><span class="badge bg-success">正常</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2024-01-15 14:25:10</td>
+                                            <td>user001</td>
+                                            <td><span class="badge bg-warning">密码错误</span></td>
+                                            <td>192.168.1.101</td>
+                                            <td>密码输入错误3次</td>
+                                            <td><span class="badge bg-warning">警告</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2024-01-15 14:20:05</td>
+                                            <td>user002</td>
+                                            <td><span class="badge bg-danger">异常访问</span></td>
+                                            <td>192.168.1.102</td>
+                                            <td>尝试访问未授权页面</td>
+                                            <td><span class="badge bg-danger">危险</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 添加用户模态框 -->
     <div class="modal fade" id="addUserModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">

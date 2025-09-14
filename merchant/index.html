@@ -100,6 +100,24 @@
 
                 <!-- 仪表盘内容 -->
                 <div id="dashboard-section" class="content-section">
+                    <!-- 实时状态面板 -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="alert alert-success d-flex align-items-center" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <div class="flex-grow-1">
+                                    <strong>场馆状态：</strong> 营业中 | 
+                                    <strong>当前使用率：</strong> <span id="current-usage">78%</span> | 
+                                    <strong>今日预订：</strong> <span id="today-bookings-merchant">24</span> 单 | 
+                                    <strong>待处理：</strong> <span id="pending-bookings">3</span> 单
+                                </div>
+                                <button class="btn btn-sm btn-outline-success" onclick="refreshMerchantData()">
+                                    <i class="fas fa-sync-alt"></i> 刷新
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- 统计卡片 -->
                     <div class="row mb-4">
                         <div class="col-xl-3 col-md-6 mb-4">
@@ -109,9 +127,15 @@
                                         <i class="fas fa-calendar-check"></i>
                                     </div>
                                     <div class="ms-3">
-                                        <div class="stat-number">156</div>
+                                        <div class="stat-number" id="today-bookings-count">156</div>
                                         <div class="stat-label">今日预订</div>
+                                        <div class="stat-change text-success">
+                                            <i class="fas fa-arrow-up"></i> <span id="booking-growth">+8.2%</span>
+                                        </div>
                                     </div>
+                                </div>
+                                <div class="stat-footer">
+                                    <small class="text-muted">较昨日增长 <span id="booking-growth-count">12</span> 单</small>
                                 </div>
                             </div>
                         </div>
@@ -122,9 +146,15 @@
                                         <i class="fas fa-dollar-sign"></i>
                                     </div>
                                     <div class="ms-3">
-                                        <div class="stat-number">¥8,450</div>
+                                        <div class="stat-number" id="today-revenue-merchant">¥8,450</div>
                                         <div class="stat-label">今日收入</div>
+                                        <div class="stat-change text-success">
+                                            <i class="fas fa-arrow-up"></i> <span id="revenue-growth-merchant">+12.5%</span>
+                                        </div>
                                     </div>
+                                </div>
+                                <div class="stat-footer">
+                                    <small class="text-muted">较昨日增长 <span id="revenue-growth-count">¥950</span></small>
                                 </div>
                             </div>
                         </div>
@@ -135,9 +165,15 @@
                                         <i class="fas fa-users"></i>
                                     </div>
                                     <div class="ms-3">
-                                        <div class="stat-number">89</div>
+                                        <div class="stat-number" id="active-users-merchant">89</div>
                                         <div class="stat-label">活跃用户</div>
+                                        <div class="stat-change text-info">
+                                            <i class="fas fa-arrow-up"></i> <span id="user-growth-merchant">+5.2%</span>
+                                        </div>
                                     </div>
+                                </div>
+                                <div class="stat-footer">
+                                    <small class="text-muted">本月新增 <span id="user-growth-count-merchant">15</span> 人</small>
                                 </div>
                             </div>
                         </div>
@@ -148,8 +184,77 @@
                                         <i class="fas fa-star"></i>
                                     </div>
                                     <div class="ms-3">
-                                        <div class="stat-number">4.8</div>
+                                        <div class="stat-number" id="avg-rating-merchant">4.8</div>
                                         <div class="stat-label">平均评分</div>
+                                        <div class="stat-change text-warning">
+                                            <i class="fas fa-arrow-up"></i> <span id="rating-growth">+0.2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="stat-footer">
+                                    <small class="text-muted">本月新增 <span id="rating-count">23</span> 条评价</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 智能推荐和优化建议 -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="chart-container">
+                                <div class="chart-header d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h5 class="mb-1">智能推荐</h5>
+                                        <p class="text-muted mb-0">基于数据分析的运营优化建议</p>
+                                    </div>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary" onclick="generateRecommendations()">
+                                            <i class="fas fa-lightbulb me-1"></i>生成建议
+                                        </button>
+                                        <button class="btn btn-outline-secondary" onclick="viewAllRecommendations()">
+                                            <i class="fas fa-list me-1"></i>查看全部
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="recommendation-card p-3 border rounded">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-chart-line text-primary me-2"></i>
+                                                <h6 class="mb-0">价格优化</h6>
+                                            </div>
+                                            <p class="text-muted small mb-2">建议在18:00-20:00时段提高价格15%</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-success">预计增收: +¥1,200/月</small>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="applyRecommendation('pricing')">应用</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="recommendation-card p-3 border rounded">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-clock text-info me-2"></i>
+                                                <h6 class="mb-0">时段调整</h6>
+                                            </div>
+                                            <p class="text-muted small mb-2">建议延长营业时间至23:00</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-info">预计增收: +¥800/月</small>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="applyRecommendation('hours')">应用</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="recommendation-card p-3 border rounded">
+                                            <div class="d-flex align-items-center mb-2">
+                                                <i class="fas fa-gift text-warning me-2"></i>
+                                                <h6 class="mb-0">营销活动</h6>
+                                            </div>
+                                            <p class="text-muted small mb-2">建议推出会员充值优惠活动</p>
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <small class="text-warning">预计增收: +¥2,000/月</small>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="applyRecommendation('marketing')">应用</button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -160,7 +265,14 @@
                     <div class="row">
                         <div class="col-lg-8 mb-4">
                             <div class="chart-container">
-                                <h5 class="mb-3">预订趋势</h5>
+                                <div class="chart-header d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="mb-0">预订趋势</h5>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-secondary active" onclick="changeChartPeriod('week')">周</button>
+                                        <button class="btn btn-outline-secondary" onclick="changeChartPeriod('month')">月</button>
+                                        <button class="btn btn-outline-secondary" onclick="changeChartPeriod('year')">年</button>
+                                    </div>
+                                </div>
                                 <canvas id="bookingTrendChart"></canvas>
                             </div>
                         </div>
@@ -168,6 +280,20 @@
                             <div class="chart-container">
                                 <h5 class="mb-3">场地使用率</h5>
                                 <canvas id="courtUsageChart"></canvas>
+                                <div class="mt-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="small">场地A</span>
+                                        <span class="badge bg-success">95%</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="small">场地B</span>
+                                        <span class="badge bg-warning">78%</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="small">场地C</span>
+                                        <span class="badge bg-danger">45%</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

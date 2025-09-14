@@ -257,20 +257,30 @@ function showSection(sectionId) {
                 subtitle: '系统概览和关键指标监控',
                 breadcrumb: '仪表盘'
             },
-            'users': { 
-                title: '用户管理', 
-                subtitle: '管理系统中的所有用户账户',
-                breadcrumb: '用户管理'
-            },
             'venues': { 
                 title: '场馆管理', 
                 subtitle: '管理所有入驻的羽毛球场馆',
                 breadcrumb: '场馆管理'
             },
+            'users': { 
+                title: '用户管理', 
+                subtitle: '管理系统中的所有用户账户',
+                breadcrumb: '用户管理'
+            },
             'orders': { 
                 title: '订单管理', 
                 subtitle: '管理所有预订订单和交易记录',
                 breadcrumb: '订单管理'
+            },
+            'members': { 
+                title: '会员管理', 
+                subtitle: '会员信息管理和等级维护',
+                breadcrumb: '会员管理'
+            },
+            'coupons': { 
+                title: '优惠券管理', 
+                subtitle: '优惠券创建、发放和使用管理',
+                breadcrumb: '优惠券管理'
             },
             'statistics': { 
                 title: '数据统计', 
@@ -281,6 +291,11 @@ function showSection(sectionId) {
                 title: '系统设置', 
                 subtitle: '系统参数配置和权限管理',
                 breadcrumb: '系统设置'
+            },
+            'security': { 
+                title: '安全管理', 
+                subtitle: '系统安全配置和访问控制',
+                breadcrumb: '安全管理'
             }
         };
         
@@ -881,6 +896,142 @@ function updateRealTimeData() {
             stat.textContent = newValue.toLocaleString();
         }
     });
+    
+    // 更新实时状态指示器
+    updateStatusIndicator();
+}
+
+// 更新状态指示器
+function updateStatusIndicator() {
+    const onlineUsers = document.getElementById('online-users');
+    const todayBookings = document.getElementById('today-bookings');
+    const lastUpdate = document.getElementById('last-update');
+    
+    if (onlineUsers) {
+        const currentUsers = parseInt(onlineUsers.textContent);
+        const change = Math.floor(Math.random() * 20) - 10;
+        onlineUsers.textContent = Math.max(0, currentUsers + change);
+    }
+    
+    if (todayBookings) {
+        const currentBookings = parseInt(todayBookings.textContent);
+        const change = Math.floor(Math.random() * 5);
+        todayBookings.textContent = currentBookings + change;
+    }
+    
+    if (lastUpdate) {
+        lastUpdate.textContent = '刚刚';
+    }
+}
+
+// 刷新实时数据
+function refreshRealTimeData() {
+    showLoading();
+    setTimeout(() => {
+        updateRealTimeData();
+        hideLoading();
+        showSuccess('数据已刷新');
+    }, 1000);
+}
+
+// 生成AI分析
+function generateAIAnalysis() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        
+        // 模拟AI分析结果
+        const analysisResults = {
+            revenue: {
+                current: 89456,
+                predicted: 95200,
+                growth: 6.4
+            },
+            users: {
+                current: 1234,
+                predicted: 1390,
+                growth: 12.6
+            },
+            risks: {
+                count: 3,
+                level: '中等风险',
+                issues: ['部分场馆预订率下降', '用户投诉增加', '系统负载较高']
+            }
+        };
+        
+        updateAIAnalysis(analysisResults);
+        showSuccess('AI分析报告已生成');
+    }, 2000);
+}
+
+// 更新AI分析显示
+function updateAIAnalysis(results) {
+    // 更新收入预测
+    const revenueElement = document.querySelector('.analysis-card .text-success');
+    if (revenueElement) {
+        revenueElement.textContent = `¥${results.revenue.predicted.toLocaleString()}`;
+    }
+    
+    // 更新用户增长
+    const userElement = document.querySelector('.analysis-card:nth-child(2) .text-info');
+    if (userElement) {
+        userElement.textContent = results.users.predicted - results.users.current;
+    }
+    
+    // 更新风险预警
+    const riskElement = document.querySelector('.analysis-card:nth-child(3) .text-warning');
+    if (riskElement) {
+        riskElement.textContent = results.risks.count;
+    }
+}
+
+// 导出分析报告
+function exportAnalysis() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        
+        // 创建分析报告内容
+        const reportContent = `
+羽毛球场馆管理系统 - AI分析报告
+生成时间: ${new Date().toLocaleString()}
+
+=== 收入分析 ===
+当前月收入: ¥89,456
+预测下月收入: ¥95,200
+增长率: +6.4%
+
+=== 用户分析 ===
+当前用户数: 1,234
+预测新增用户: 156
+增长率: +12.6%
+
+=== 风险预警 ===
+风险等级: 中等风险
+需要关注的问题:
+1. 部分场馆预订率下降
+2. 用户投诉增加
+3. 系统负载较高
+
+=== 建议措施 ===
+1. 优化低预订率场馆的营销策略
+2. 加强客户服务质量
+3. 考虑系统扩容或优化
+        `;
+        
+        // 下载报告
+        const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `AI分析报告_${new Date().toISOString().split('T')[0]}.txt`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        showSuccess('分析报告已导出');
+    }, 1000);
 }
 
 // 启动实时更新
@@ -919,3 +1070,299 @@ window.filterActivities = filterActivities;
 window.loadMoreActivities = loadMoreActivities;
 window.viewAllTodos = viewAllTodos;
 window.toggleTodo = toggleTodo;
+window.updateRealTimeData = updateRealTimeData;
+window.refreshRealTimeData = refreshRealTimeData;
+window.generateAIAnalysis = generateAIAnalysis;
+window.exportAnalysis = exportAnalysis;
+
+// 会员管理功能
+function addMember() {
+    const modal = document.createElement('div');
+    modal.className = 'modal fade';
+    modal.innerHTML = `
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">新增会员</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">姓名</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">手机号</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">会员等级</label>
+                            <select class="form-select" name="level">
+                                <option value="普通">普通会员</option>
+                                <option value="VIP">VIP会员</option>
+                                <option value="钻石">钻石会员</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">初始积分</label>
+                            <input type="number" class="form-control" name="points" value="100">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">初始余额</label>
+                            <input type="number" class="form-control" name="balance" value="0">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveMember()">保存</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+    
+    modal.addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(modal);
+    });
+}
+
+function saveMember() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('会员添加成功');
+        bootstrap.Modal.getInstance(document.querySelector('.modal')).hide();
+    }, 1000);
+}
+
+function editMember(memberId) {
+    showInfo(`编辑会员 ${memberId}`);
+}
+
+function deleteMember(memberId) {
+    confirmAction(`确定要删除会员 ${memberId} 吗？`, () => {
+        showLoading();
+        setTimeout(() => {
+            hideLoading();
+            showSuccess('会员删除成功');
+        }, 1000);
+    });
+}
+
+function exportMembers() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('会员数据导出成功');
+    }, 1000);
+}
+
+// 优惠券管理功能
+function addCoupon() {
+    const modal = document.createElement('div');
+    modal.className = 'modal fade';
+    modal.innerHTML = `
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">新增优惠券</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">优惠券名称</label>
+                                    <input type="text" class="form-control" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">优惠券类型</label>
+                                    <select class="form-select" name="type" required>
+                                        <option value="满减券">满减券</option>
+                                        <option value="折扣券">折扣券</option>
+                                        <option value="免费券">免费券</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">折扣金额/比例</label>
+                                    <input type="text" class="form-control" name="discount" placeholder="如：20 或 0.8" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">使用条件</label>
+                                    <input type="text" class="form-control" name="condition" placeholder="如：满100元">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">有效期开始</label>
+                                    <input type="date" class="form-control" name="startDate" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">有效期结束</label>
+                                    <input type="date" class="form-control" name="endDate" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">发放数量</label>
+                            <input type="number" class="form-control" name="quantity" value="100" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">使用说明</label>
+                            <textarea class="form-control" name="description" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCoupon()">保存</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    const bsModal = new bootstrap.Modal(modal);
+    bsModal.show();
+    
+    modal.addEventListener('hidden.bs.modal', () => {
+        document.body.removeChild(modal);
+    });
+}
+
+function saveCoupon() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('优惠券创建成功');
+        bootstrap.Modal.getInstance(document.querySelector('.modal')).hide();
+    }, 1000);
+}
+
+function editCoupon(couponId) {
+    showInfo(`编辑优惠券 ${couponId}`);
+}
+
+function deleteCoupon(couponId) {
+    confirmAction(`确定要删除优惠券 ${couponId} 吗？`, () => {
+        showLoading();
+        setTimeout(() => {
+            hideLoading();
+            showSuccess('优惠券删除成功');
+        }, 1000);
+    });
+}
+
+function exportCoupons() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('优惠券数据导出成功');
+    }, 1000);
+}
+
+// 安全管理功能
+function savePasswordPolicy() {
+    const minLength = document.querySelector('input[type="number"]').value;
+    const requireUppercase = document.getElementById('require-uppercase').checked;
+    const requireLowercase = document.getElementById('require-lowercase').checked;
+    const requireNumbers = document.getElementById('require-numbers').checked;
+    const requireSymbols = document.getElementById('require-symbols').checked;
+    const passwordExpiry = document.querySelectorAll('input[type="number"]')[1].value;
+    
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('密码策略保存成功');
+    }, 1000);
+}
+
+function saveAccessControl() {
+    const sessionTimeout = document.querySelectorAll('input[type="number"]')[2].value;
+    const maxLoginAttempts = document.querySelectorAll('input[type="number"]')[3].value;
+    const lockoutTime = document.querySelectorAll('input[type="number"]')[4].value;
+    const enable2FA = document.getElementById('enable-2fa').checked;
+    const enableIPWhitelist = document.getElementById('enable-ip-whitelist').checked;
+    
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('访问控制设置保存成功');
+    }, 1000);
+}
+
+function exportSecurityLogs() {
+    showLoading();
+    setTimeout(() => {
+        hideLoading();
+        showSuccess('安全日志导出成功');
+    }, 1000);
+}
+
+// 数据加密功能
+function encryptData(data) {
+    // 简单的Base64编码（实际应用中应使用更安全的加密方法）
+    return btoa(JSON.stringify(data));
+}
+
+function decryptData(encryptedData) {
+    try {
+        return JSON.parse(atob(encryptedData));
+    } catch (e) {
+        console.error('数据解密失败:', e);
+        return null;
+    }
+}
+
+// 安全验证功能
+function validatePassword(password) {
+    const minLength = 8;
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const hasNumbers = /\d/.test(password);
+    const hasSymbols = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    
+    return {
+        isValid: password.length >= minLength && hasUppercase && hasLowercase && hasNumbers,
+        errors: [
+            password.length < minLength ? '密码长度至少8位' : null,
+            !hasUppercase ? '密码必须包含大写字母' : null,
+            !hasLowercase ? '密码必须包含小写字母' : null,
+            !hasNumbers ? '密码必须包含数字' : null,
+            !hasSymbols ? '密码建议包含特殊字符' : null
+        ].filter(Boolean)
+    };
+}
+
+// 会话管理
+function checkSession() {
+    const lastActivity = localStorage.getItem('lastActivity');
+    const sessionTimeout = 30 * 60 * 1000; // 30分钟
+    
+    if (lastActivity && (Date.now() - parseInt(lastActivity)) > sessionTimeout) {
+        showWarning('会话已超时，请重新登录');
+        // 这里应该跳转到登录页面
+        return false;
+    }
+    
+    localStorage.setItem('lastActivity', Date.now().toString());
+    return true;
+}
+
+// 定期检查会话
+setInterval(checkSession, 60000); // 每分钟检查一次
+
+// 导出新的全局函数
+window.savePasswordPolicy = savePasswordPolicy;
+window.saveAccessControl = saveAccessControl;
+window.exportSecurityLogs = exportSecurityLogs;
+window.encryptData = encryptData;
+window.decryptData = decryptData;
+window.validatePassword = validatePassword;
+window.checkSession = checkSession;
